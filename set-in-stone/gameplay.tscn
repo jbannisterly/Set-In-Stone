@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://owj64hfg8dbj"]
+
+[ext_resource type="Script" uid="uid://deddnkipgbxtj" path="res://gameplay.gd" id="1_n4psk"]
+[ext_resource type="PackedScene" uid="uid://w5ypvfrmjndf" path="res://number.tscn" id="2_ej4tk"]
+[ext_resource type="Texture2D" uid="uid://bd0mjs1m3ryga" path="res://symbols/arrow.png" id="2_xuee5"]
+[ext_resource type="Script" uid="uid://cilgw80spm5qg" path="res://submit.gd" id="3_xuee5"]
+[ext_resource type="Script" uid="uid://iwh0wmis6la7" path="res://gameover.gd" id="4_2ihbs"]
+[ext_resource type="PackedScene" uid="uid://b7e16g1h5wx61" path="res://hearts.tscn" id="5_smepj"]
+[ext_resource type="Texture2D" uid="uid://6p7o1m2tba4b" path="res://symbols_2/6.jpeg" id="6_cbffv"]
+[ext_resource type="Texture2D" uid="uid://cm1ikj4qgv2yg" path="res://symbols_2/0003.png" id="7_fbudy"]
+[ext_resource type="Script" uid="uid://bedqa7hqi6h0l" path="res://title.gd" id="8_0m7cd"]
+[ext_resource type="AudioStream" uid="uid://y355uxm7ispx" path="res://music.mp3" id="10_1qy1k"]
+
+[node name="main" type="Control" unique_id=454757213 node_paths=PackedStringArray("score_display", "submit_button", "heart_display", "title", "game_over_display")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_n4psk")
+score_display = NodePath("number")
+submit_button = NodePath("Submit")
+heart_display = NodePath("hearts")
+title = NodePath("title")
+game_over_display = NodePath("gameover")
+
+[node name="background" type="TextureRect" parent="." unique_id=1364507647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -448.0
+offset_top = -252.0
+offset_right = 448.0
+offset_bottom = 252.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_cbffv")
+expand_mode = 2
+
+[node name="hearts" parent="." unique_id=804762591 instance=ExtResource("5_smepj")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+offset_top = -163.0
+grow_vertical = 0
+
+[node name="gameover" type="TextureButton" parent="." unique_id=1635037723]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 38.0
+offset_top = 46.0
+offset_right = -35.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("7_fbudy")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("4_2ihbs")
+
+[node name="title" type="TextureButton" parent="." unique_id=1525171219]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 23.0
+offset_right = -54.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("8_0m7cd")
+
+[node name="Submit" type="TextureButton" parent="." unique_id=572168019]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.998
+anchor_top = 0.5
+anchor_right = 0.998
+anchor_bottom = 0.5
+offset_left = -128.69604
+offset_top = -120.0
+offset_right = -1.6960449
+offset_bottom = 120.0
+texture_normal = ExtResource("2_xuee5")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("3_xuee5")
+
+[node name="number" parent="." unique_id=486858089 instance=ExtResource("2_ej4tk")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+offset_top = -112.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=261432790]
+stream = ExtResource("10_1qy1k")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="gameover" to="." method="_on_gameover_pressed"]
+[connection signal="pressed" from="title" to="." method="_on_title_pressed"]
+[connection signal="pressed" from="Submit" to="." method="_on_submit_pressed"]

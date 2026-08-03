@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://w5ypvfrmjndf"]
+
+[ext_resource type="Script" uid="uid://brt2rx3dda8hn" path="res://number.gd" id="1_4ajyc"]
+
+[node name="number" type="Control" unique_id=486858089]
+layout_mode = 3
+anchor_right = 0.998
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_right = 0.30395508
+offset_bottom = -339.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4ajyc")
