@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cgd6m3pov8dt1"]
+
+[ext_resource type="Script" uid="uid://cjjxorbdblkcl" path="res://letter_controller.gd" id="1_5gbsb"]
+[ext_resource type="Script" uid="uid://ddkdiy8cvwe26" path="res://button.gd" id="1_r6swm"]
+
+[node name="Letter" type="Control" unique_id=1534096538 node_paths=PackedStringArray("text")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_5gbsb")
+text = NodePath("Button")
+
+[node name="Button" type="TextureButton" parent="." unique_id=1571594887]
+layout_mode = 0
+offset_right = 177.0
+offset_bottom = 227.0
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("1_r6swm")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
